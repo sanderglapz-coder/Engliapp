@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>EngliApp - Aprende Inglés</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+  <!-- Barra superior -->
+  <header class="app-header">
+    <h1 id="titulo-pantalla">Vocabulario</h1>
+    <span class="badge-puntos">⭐ <span id="puntos-header">0</span></span>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="app-content">
+
+    <!-- SECCIÓN 1: TARJETAS DE VOCABULARIO -->
+    <section id="vista-aprender" class="vista activa">
+      <div class="barra-categorias" id="barra-categorias">
+        <button type="button" class="categoria-btn activa" data-categoria="Todas">Todas</button>
+        <button type="button" class="categoria-btn" data-categoria="Comida">🍔 Comida</button>
+        <button type="button" class="categoria-btn" data-categoria="Viajes">✈️ Viajes</button>
+        <button type="button" class="categoria-btn" data-categoria="Hogar">🏠 Hogar</button>
+      </div>
+
+      <p class="instruccion">Toca la tarjeta para ver la traducción</p>
+
+      <div class="flashcard" id="flashcard">
+        <div class="flashcard-inner" id="flashcard-inner">
+          <!-- Frente (Inglés) -->
+          <div class="flashcard-front">
+            <span class="etiqueta">Inglés</span>
+            <h2 id="palabra-en">Apple</h2>
+            <button type="button" id="btn-audio" class="btn-audio" title="Escuchar pronunciación">🔊 Escuchar</button>
+          </div>
+          <!-- Reverso (Español) -->
+          <div class="flashcard-back">
+            <span class="etiqueta">Español</span>
+            <h2 id="palabra-es">Manzana</h2>
+            <p id="ejemplo-en" class="ejemplo">"I eat an apple every morning."</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="controles-tarjeta">
+        <button type="button" id="btn-anterior" class="btn-secundario">⬅ Anterior</button>
+        <button type="button" id="btn-siguiente" class="btn-primario">Siguiente ➡</button>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: QUIZ INTERACTIVO -->
+    <section id="vista-quiz" class="vista">
+      <div class="card">
+        <span class="etiqueta">¿Cómo se dice en inglés?</span>
+        <h2 id="quiz-pregunta" class="pregunta-texto">Perro</h2>
+        <div id="quiz-opciones" class="opciones-grid">
+          <!-- Los botones se generan con JavaScript -->
+        </div>
+        <p id="quiz-feedback" class="feedback"></p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: CREAR Y GESTIONAR PALABRAS Y CATEGORÍAS -->
+    <section id="vista-crear" class="vista">
+      <div class="card form-card">
+        <h2>Nueva Categoría 📁</h2>
+        <form id="form-categoria" class="formulario">
+          <label for="input-categoria">Nombre de la categoría</label>
+          <input type="text" id="input-categoria" placeholder="Ej: Deportes, Trabajo..." required>
+          <button type="submit" class="btn-secundario-accion">Guardar Categoría</button>
+        </form>
+        <p id="feedback-categoria" class="feedback-pequeno"></p>
+      </div>
+
+      <div class="card form-card">
+        <h2>Nueva Palabra ✍️</h2>
+        <form id="form-palabra" class="formulario">
+          <label for="select-categoria">Categoría</label>
+          <select id="select-categoria" required></select>
+
+          <label for="input-en">Palabra o frase en inglés</label>
+          <input type="text" id="input-en" placeholder="Ej: Coffee" required>
+
+          <label for="input-es">Traducción en español</label>
+          <input type="text" id="input-es" placeholder="Ej: Café" required>
+
+          <label for="input-ejemplo">Ejemplo en inglés (opcional)</label>
+          <input type="text" id="input-ejemplo" placeholder="Ej: I drink coffee every morning.">
+
+          <button type="submit" id="btn-guardar-palabra" class="btn-primario">Guardar Palabra</button>
+        </form>
+        <p id="feedback-palabra" class="feedback-pequeno"></p>
+      </div>
+
+      <div class="card form-card">
+        <h2>Palabras Guardadas 🗑️</h2>
+        <div class="formulario">
+          <label for="filtro-gestion-categoria">Filtrar por categoría</label>
+          <select id="filtro-gestion-categoria">
+            <option value="Todas">Todas</option>
+          </select>
+        </div>
+        <div id="lista-palabras-gestion" class="lista-gestion"></div>
+      </div>
+
+      <div class="card form-card">
+        <h2>Categorías Guardadas 📂</h2>
+        <div id="lista-categorias-gestion" class="lista-gestion"></div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: PROGRESO -->
+    <section id="vista-progreso" class="vista">
+      <div class="card centro">
+        <h2>Tu Progreso 🏆</h2>
+        <div class="circulo-puntos">
+          <span id="puntos-total">0</span>
+          <small>puntos</small>
+        </div>
+        <p id="nivel-usuario" class="nivel-texto">Nivel: Principiante 🌱</p>
+        <button type="button" id="btn-reiniciar" class="btn-peligro">Reiniciar progreso</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Barra de navegación inferior -->
+  <nav class="bottom-nav">
+    <button type="button" class="nav-item active" data-vista="vista-aprender" data-titulo="Vocabulario">📚 Aprender</button>
+    <button type="button" class="nav-item" data-vista="vista-quiz" data-titulo="Práctica Rápida">🎯 Quiz</button>
+    <button type="button" class="nav-item" data-vista="vista-crear" data-titulo="Crear Contenido">➕ Crear</button>
+    <button type="button" class="nav-item" data-vista="vista-progreso" data-titulo="Mi Progreso">🏆 Progreso</button>
+  </nav>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then((reg) => console.log('Service Worker registrado:', reg.scope))
+          .catch((err) => console.error('Error al registrar SW:', err));
+      });
+    }
+  </script>
+</body>
+</html>
