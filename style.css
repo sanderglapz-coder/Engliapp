@@ -9,8 +9,9 @@
 html,
 body {
   width: 100%;
-  max-width: 100vw;
-  font-size: 28px;
+  max-width: 100%;
+  overflow-x: hidden;
+  font-size: 18px;
 }
 
 body {
@@ -22,44 +23,54 @@ body {
   overflow: hidden;
 }
 
-/* Barra superior al doble de tamaño */
+/* Barra superior amplia y adaptable */
 .app-header {
   background: linear-gradient(135deg, #2563eb, #1d4ed8);
   color: #ffffff;
-  padding: 44px 32px;
-  min-height: 184px;
+  padding: 24px 20px;
+  min-height: 112px;
+  width: 100%;
+  max-width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 20px;
+  gap: 12px;
   box-shadow: 0 4px 14px rgba(37, 99, 235, 0.24);
 }
 
 .app-header h1 {
-  font-size: 2.2rem;
+  font-size: 1.55rem;
   font-weight: 800;
   line-height: 1.15;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .badge-puntos {
   background: rgba(255, 255, 255, 0.25);
-  padding: 20px 36px;
-  min-height: 108px;
+  padding: 14px 22px;
+  min-height: 68px;
   border-radius: 999px;
   font-weight: 800;
-  font-size: 1.6rem;
+  font-size: 1.15rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* Área principal */
 .app-content {
   flex: 1;
-  padding: 20px;
-  padding-bottom: 24px;
+  width: 100%;
+  max-width: 100%;
+  padding: 16px;
+  padding-bottom: 20px;
   overflow-y: auto;
+  overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
   min-height: 0;
   display: flex;
@@ -70,6 +81,7 @@ body {
   display: none;
   flex-direction: column;
   width: 100%;
+  max-width: 100%;
   flex: 1;
 }
 
@@ -77,13 +89,15 @@ body {
   display: flex;
 }
 
-/* Menú de categorías superior al doble de tamaño */
+/* Menú de categorías superior grande */
 .barra-categorias {
   display: flex;
-  gap: 18px;
+  gap: 12px;
+  width: 100%;
+  max-width: 100%;
   overflow-x: auto;
-  padding-bottom: 14px;
-  margin-bottom: 14px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
   scrollbar-width: none;
 }
 
@@ -94,17 +108,18 @@ body {
 .categoria-btn {
   background-color: #ffffff;
   color: #334155;
-  border: 3px solid #cbd5e1;
-  padding: 28px 44px;
-  min-height: 116px;
+  border: 2.5px solid #cbd5e1;
+  padding: 18px 26px;
+  min-height: 76px;
   border-radius: 999px;
-  font-size: 1.5rem;
+  font-size: 1.1rem;
   font-weight: 800;
   white-space: nowrap;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .categoria-btn.activa {
@@ -117,7 +132,7 @@ body {
   text-align: center;
   color: #64748b;
   font-size: 0.95rem;
-  margin: 8px 0 16px;
+  margin: 6px 0 12px;
   font-weight: 600;
 }
 
@@ -125,8 +140,10 @@ body {
 .flashcard {
   perspective: 1200px;
   flex: 1;
-  min-height: 260px;
-  margin-bottom: 22px;
+  width: 100%;
+  max-width: 100%;
+  min-height: 220px;
+  margin-bottom: 16px;
   cursor: pointer;
 }
 
@@ -150,13 +167,13 @@ body {
   height: 100%;
   backface-visibility: hidden;
   background: #ffffff;
-  border-radius: 28px;
+  border-radius: 24px;
   box-shadow: 0 10px 28px rgba(15, 23, 42, 0.09);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 30px 24px;
+  padding: 24px 18px;
 }
 
 .flashcard-back {
@@ -168,58 +185,64 @@ body {
 .etiqueta {
   font-size: 0.85rem;
   text-transform: uppercase;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.4px;
   color: #64748b;
   font-weight: 800;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .flashcard h2 {
-  font-size: 2.7rem;
+  font-size: 2.1rem;
   font-weight: 800;
   color: #0f172a;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
+  max-width: 100%;
+  word-break: break-word;
 }
 
 .ejemplo {
   font-style: italic;
   color: #334155;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   line-height: 1.45;
-  max-width: 92%;
+  max-width: 95%;
 }
 
-/* Botones al doble de tamaño */
+/* Botones grandes y adaptables */
 .btn-audio {
   background: #dbeafe;
   color: #1d4ed8;
   border: none;
-  padding: 32px 56px;
-  min-height: 124px;
+  padding: 20px 32px;
+  min-height: 82px;
+  max-width: 100%;
   border-radius: 999px;
-  font-size: 1.65rem;
+  font-size: 1.2rem;
   font-weight: 800;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .controles-tarjeta {
   display: flex;
-  gap: 18px;
+  gap: 12px;
+  width: 100%;
+  max-width: 100%;
 }
 
 .btn-primario,
 .btn-secundario,
 .btn-peligro {
   flex: 1;
-  padding: 44px 28px;
-  min-height: 152px;
+  min-width: 0;
+  padding: 26px 16px;
+  min-height: 96px;
   border: none;
-  border-radius: 24px;
-  font-size: 1.7rem;
+  border-radius: 20px;
+  font-size: 1.15rem;
   font-weight: 800;
   cursor: pointer;
   display: inline-flex;
@@ -242,38 +265,42 @@ body {
 .btn-peligro {
   background-color: #fee2e2;
   color: #dc2626;
-  margin-top: 28px;
+  margin-top: 22px;
   width: 100%;
 }
 
 /* Tarjetas generales y Quiz */
 .card {
   background: #ffffff;
-  padding: 26px;
-  border-radius: 24px;
+  padding: 20px;
+  width: 100%;
+  max-width: 100%;
+  border-radius: 22px;
   box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
 }
 
 .pregunta-texto {
-  font-size: 2rem;
+  font-size: 1.65rem;
   font-weight: 800;
-  margin: 12px 0 24px;
+  margin: 10px 0 20px;
   color: #2563eb;
+  word-break: break-word;
 }
 
 .opciones-grid {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 14px;
 }
 
 .opcion-btn {
-  padding: 40px 28px;
-  min-height: 144px;
-  border: 3px solid #e2e8f0;
+  padding: 24px 20px;
+  min-height: 92px;
+  width: 100%;
+  border: 2.5px solid #e2e8f0;
   background: #ffffff;
-  border-radius: 20px;
-  font-size: 1.6rem;
+  border-radius: 18px;
+  font-size: 1.2rem;
   font-weight: 700;
   text-align: left;
   cursor: pointer;
@@ -292,29 +319,29 @@ body {
 }
 
 .feedback {
-  margin-top: 18px;
+  margin-top: 14px;
   font-weight: 800;
-  font-size: 1.05rem;
+  font-size: 1rem;
   text-align: center;
-  min-height: 28px;
+  min-height: 24px;
 }
 
 /* Formularios */
 #vista-crear {
-  gap: 20px;
-  padding-bottom: 32px;
+  gap: 16px;
+  padding-bottom: 24px;
 }
 
 .form-card h2 {
-  font-size: 1.3rem;
-  margin-bottom: 16px;
+  font-size: 1.25rem;
+  margin-bottom: 14px;
   color: #0f172a;
 }
 
 .formulario {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .formulario label {
@@ -325,8 +352,10 @@ body {
 
 .formulario input,
 .formulario select {
-  padding: 18px;
-  min-height: 62px;
+  padding: 14px 16px;
+  min-height: 54px;
+  width: 100%;
+  max-width: 100%;
   border: 2px solid #cbd5e1;
   border-radius: 14px;
   font-size: 1rem;
@@ -345,51 +374,53 @@ body {
   background-color: #0f172a;
   color: #ffffff;
   border: none;
-  padding: 40px 28px;
-  min-height: 144px;
-  border-radius: 22px;
-  font-size: 1.65rem;
+  padding: 24px 18px;
+  min-height: 88px;
+  width: 100%;
+  border-radius: 18px;
+  font-size: 1.15rem;
   font-weight: 800;
   cursor: pointer;
-  margin-top: 8px;
+  margin-top: 6px;
 }
 
 .feedback-pequeno {
-  margin-top: 12px;
+  margin-top: 10px;
   font-size: 0.95rem;
   font-weight: 700;
-  min-height: 24px;
+  min-height: 22px;
 }
 
 /* Listas de gestión y botones de borrar */
 .lista-gestion {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin-top: 16px;
+  gap: 12px;
+  margin-top: 14px;
 }
 
 .item-gestion {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 14px;
-  padding: 18px;
+  gap: 12px;
+  padding: 14px;
   background-color: #f8fafc;
   border: 2px solid #e2e8f0;
-  border-radius: 18px;
+  border-radius: 16px;
 }
 
 .item-gestion-info {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
   min-width: 0;
 }
 
 .item-gestion-info strong {
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   color: #0f172a;
+  word-break: break-word;
 }
 
 .item-gestion-info span {
@@ -402,10 +433,10 @@ body {
   background-color: #fee2e2;
   color: #dc2626;
   border: 2px solid #fecaca;
-  padding: 24px 32px;
-  min-height: 100px;
-  border-radius: 16px;
-  font-size: 1.2rem;
+  padding: 16px 20px;
+  min-height: 68px;
+  border-radius: 14px;
+  font-size: 1rem;
   font-weight: 800;
   cursor: pointer;
   flex-shrink: 0;
@@ -415,7 +446,7 @@ body {
   color: #64748b;
   font-size: 0.95rem;
   font-weight: 600;
-  padding: 10px 0;
+  padding: 8px 0;
 }
 
 /* Progreso */
@@ -424,48 +455,51 @@ body {
 }
 
 .circulo-puntos {
-  width: 170px;
-  height: 170px;
+  width: 150px;
+  height: 150px;
   border-radius: 50%;
   background: #eff6ff;
-  border: 8px solid #2563eb;
+  border: 7px solid #2563eb;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  margin: 26px auto;
+  margin: 22px auto;
 }
 
 .circulo-puntos span {
-  font-size: 2.5rem;
+  font-size: 2.2rem;
   font-weight: 800;
   color: #2563eb;
 }
 
 .nivel-texto {
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 800;
   color: #334155;
 }
 
-/* Menú de navegación inferior al doble de tamaño */
+/* Menú de navegación inferior grande y alineado a las 4 pestañas */
 .bottom-nav {
   display: flex;
+  width: 100%;
+  max-width: 100%;
   background: #ffffff;
-  border-top: 3px solid #e2e8f0;
-  padding-top: 20px;
-  padding-bottom: calc(24px + env(safe-area-inset-bottom));
-  min-height: 184px;
+  border-top: 2.5px solid #e2e8f0;
+  padding-top: 10px;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  min-height: 104px;
   box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
 }
 
 .nav-item {
   flex: 1;
+  min-width: 0;
   background: none;
   border: none;
-  padding: 16px 6px;
-  min-height: 136px;
-  font-size: 1.35rem;
+  padding: 10px 4px;
+  min-height: 82px;
+  font-size: 0.95rem;
   font-weight: 700;
   color: #64748b;
   cursor: pointer;
@@ -473,7 +507,11 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  text-align: center;
+  gap: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .nav-item.active {
