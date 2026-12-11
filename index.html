@@ -1,151 +1,160 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#2563eb">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <title>EngliApp - Aprende Inglés</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="manifest" href="manifest.json">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#059669" />
+  <meta name="description" content="Aplicación móvil para practicar vocabulario en inglés con tarjetas, quiz y progreso." />
+  <title>EngliApp - Vocabulario</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-
-  <!-- Barra superior -->
   <header class="app-header">
-    <h1 id="titulo-pantalla">Vocabulario</h1>
-    <span class="badge-puntos">⭐ <span id="puntos-header">0</span></span>
+    <h1>Vocabulario</h1>
+    <div class="header-controles">
+      <button type="button" id="btn-tema" class="btn-tema" aria-label="Cambiar tema">🌙</button>
+      <div id="puntos-header" class="badge-puntos">★ 0</div>
+    </div>
   </header>
 
-  <!-- Contenido principal -->
   <main class="app-content">
-
-    <!-- SECCIÓN 1: TARJETAS DE VOCABULARIO -->
+    <!-- Vista Aprender -->
     <section id="vista-aprender" class="vista activa">
-      <div class="barra-categorias" id="barra-categorias">
-        <button type="button" class="categoria-btn activa" data-categoria="Todas">Todas</button>
-        <button type="button" class="categoria-btn" data-categoria="Comida">🍔 Comida</button>
-        <button type="button" class="categoria-btn" data-categoria="Viajes">✈️ Viajes</button>
-        <button type="button" class="categoria-btn" data-categoria="Hogar">🏠 Hogar</button>
-      </div>
+      <div id="barra-categorias" class="barra-categorias"></div>
 
       <p class="instruccion">Toca la tarjeta para ver la traducción</p>
 
-      <div class="flashcard" id="flashcard">
-        <div class="flashcard-inner" id="flashcard-inner">
-          <!-- Frente (Inglés) -->
+      <div id="flashcard" class="flashcard" role="button" tabindex="0" aria-label="Tarjeta de vocabulario">
+        <div class="flashcard-inner">
           <div class="flashcard-front">
-            <span class="etiqueta">Inglés</span>
-            <h2 id="palabra-en">Apple</h2>
-            <button type="button" id="btn-audio" class="btn-audio" title="Escuchar pronunciación">🔊 Escuchar</button>
+            <span class="etiqueta">INGLÉS</span>
+            <h2 id="palabra-ingles">Apple</h2>
+            <button type="button" id="btn-audio" class="btn-audio">🔊 Escuchar</button>
           </div>
-          <!-- Reverso (Español) -->
           <div class="flashcard-back">
-            <span class="etiqueta">Español</span>
-            <h2 id="palabra-es">Manzana</h2>
-            <p id="ejemplo-en" class="ejemplo">"I eat an apple every morning."</p>
+            <span class="etiqueta">ESPAÑOL</span>
+            <h2 id="palabra-espanol">Manzana</h2>
+            <p id="ejemplo-texto" class="ejemplo">"I eat a red apple every morning."</p>
           </div>
         </div>
       </div>
 
       <div class="controles-tarjeta">
-        <button type="button" id="btn-anterior" class="btn-secundario">⬅ Anterior</button>
-        <button type="button" id="btn-siguiente" class="btn-primario">Siguiente ➡</button>
+        <button type="button" id="btn-anterior" class="btn-secundario">← Anterior</button>
+        <button type="button" id="btn-siguiente" class="btn-primario">Siguiente →</button>
       </div>
     </section>
 
-    <!-- SECCIÓN 2: QUIZ INTERACTIVO -->
+    <!-- Vista Quiz -->
     <section id="vista-quiz" class="vista">
       <div class="card">
-        <span class="etiqueta">¿Cómo se dice en inglés?</span>
-        <h2 id="quiz-pregunta" class="pregunta-texto">Perro</h2>
-        <div id="quiz-opciones" class="opciones-grid">
-          <!-- Los botones se generan con JavaScript -->
-        </div>
-        <p id="quiz-feedback" class="feedback"></p>
+        <span class="etiqueta">QUIZ DE VOCABULARIO</span>
+        <p id="pregunta-quiz" class="pregunta-texto">¿Cómo se dice en español "Apple"?</p>
+        <div id="opciones-quiz" class="opciones-grid"></div>
+        <p id="feedback-quiz" class="feedback"></p>
+        <button type="button" id="btn-siguiente-quiz" class="btn-primario" style="display:none; width:100%; margin-top:14px;">
+          Siguiente pregunta →
+        </button>
       </div>
     </section>
 
-    <!-- SECCIÓN 3: CREAR Y GESTIONAR PALABRAS Y CATEGORÍAS -->
+    <!-- Vista Crear -->
     <section id="vista-crear" class="vista">
       <div class="card form-card">
-        <h2>Nueva Categoría 📁</h2>
-        <form id="form-categoria" class="formulario">
-          <label for="input-categoria">Nombre de la categoría</label>
-          <input type="text" id="input-categoria" placeholder="Ej: Deportes, Trabajo..." required>
-          <button type="submit" class="btn-secundario-accion">Guardar Categoría</button>
-        </form>
-        <p id="feedback-categoria" class="feedback-pequeno"></p>
-      </div>
-
-      <div class="card form-card">
-        <h2>Nueva Palabra ✍️</h2>
+        <h2>Agregar nueva palabra</h2>
         <form id="form-palabra" class="formulario">
-          <label for="select-categoria">Categoría</label>
-          <select id="select-categoria" required></select>
+          <label for="input-ingles">Palabra en inglés</label>
+          <input type="text" id="input-ingles" placeholder="Ej. Strawberry" required />
 
-          <label for="input-en">Palabra o frase en inglés</label>
-          <input type="text" id="input-en" placeholder="Ej: Coffee" required>
-
-          <label for="input-es">Traducción en español</label>
-          <input type="text" id="input-es" placeholder="Ej: Café" required>
+          <label for="input-espanol">Traducción en español</label>
+          <input type="text" id="input-espanol" placeholder="Ej. Fresa" required />
 
           <label for="input-ejemplo">Ejemplo en inglés (opcional)</label>
-          <input type="text" id="input-ejemplo" placeholder="Ej: I drink coffee every morning.">
+          <input type="text" id="input-ejemplo" placeholder="Ej. I love fresh strawberries." />
 
-          <button type="submit" id="btn-guardar-palabra" class="btn-primario">Guardar Palabra</button>
+          <label for="select-categoria">Categoría</label>
+          <select id="select-categoria"></select>
+
+          <button type="submit" class="btn-primario" style="width:100%; margin-top:6px;">Guardar palabra</button>
         </form>
         <p id="feedback-palabra" class="feedback-pequeno"></p>
       </div>
 
       <div class="card form-card">
-        <h2>Palabras Guardadas 🗑️</h2>
-        <div class="formulario">
-          <label for="filtro-gestion-categoria">Filtrar por categoría</label>
-          <select id="filtro-gestion-categoria">
-            <option value="Todas">Todas</option>
-          </select>
-        </div>
-        <div id="lista-palabras-gestion" class="lista-gestion"></div>
+        <h2>Nueva categoría</h2>
+        <form id="form-categoria" class="formulario">
+          <label for="input-categoria">Nombre de categoría</label>
+          <input type="text" id="input-categoria" placeholder="Ej. Animales" required />
+          <button type="submit" class="btn-secundario-accion">Crear categoría</button>
+        </form>
+        <p id="feedback-categoria" class="feedback-pequeno"></p>
       </div>
 
       <div class="card form-card">
-        <h2>Categorías Guardadas 📂</h2>
-        <div id="lista-categorias-gestion" class="lista-gestion"></div>
+        <h2>Palabras creadas</h2>
+        <div id="lista-palabras" class="lista-gestion"></div>
+      </div>
+
+      <div class="card form-card">
+        <h2>Categorías creadas</h2>
+        <div id="lista-categorias" class="lista-gestion"></div>
       </div>
     </section>
 
-    <!-- SECCIÓN 4: PROGRESO -->
+    <!-- Vista Progreso -->
     <section id="vista-progreso" class="vista">
       <div class="card centro">
-        <h2>Tu Progreso 🏆</h2>
+        <span class="etiqueta">TU PROGRESO</span>
         <div class="circulo-puntos">
           <span id="puntos-total">0</span>
-          <small>puntos</small>
+          <small>pts</small>
         </div>
-        <p id="nivel-usuario" class="nivel-texto">Nivel: Principiante 🌱</p>
-        <button type="button" id="btn-reiniciar" class="btn-peligro">Reiniciar progreso</button>
+        <p id="nivel-usuario" class="nivel-texto">Nivel 1 · Explorador</p>
+        <button type="button" id="btn-reiniciar-progreso" class="btn-peligro">Reiniciar progreso</button>
       </div>
     </section>
-
   </main>
 
-  <!-- Barra de navegación inferior -->
   <nav class="bottom-nav">
-    <button type="button" class="nav-item active" data-vista="vista-aprender" data-titulo="Vocabulario">📚 Aprender</button>
-    <button type="button" class="nav-item" data-vista="vista-quiz" data-titulo="Práctica Rápida">🎯 Quiz</button>
-    <button type="button" class="nav-item" data-vista="vista-crear" data-titulo="Crear Contenido">➕ Crear</button>
-    <button type="button" class="nav-item" data-vista="vista-progreso" data-titulo="Mi Progreso">🏆 Progreso</button>
+    <button type="button" class="nav-item active" data-vista="vista-aprender">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 6.25C10.4 4.85 7.8 4.2 5 4.5a2 2 0 0 0-1.8 2v11a2 2 0 0 0 2 2c2.5-.25 4.8.35 6.8 1.65V6.25Zm1 0v14.9c2-1.3 4.3-1.9 6.8-1.65a2 2 0 0 0 2-2v-11a2 2 0 0 0-1.8-2c-2.8-.3-5.4.35-7 1.75Z"/>
+      </svg>
+      <span>Aprender</span>
+    </button>
+
+    <button type="button" class="nav-item" data-vista="vista-quiz">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <circle cx="12" cy="12" r="8.5"/>
+        <circle cx="12" cy="12" r="4.5"/>
+        <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+      </svg>
+      <span>Quiz</span>
+    </button>
+
+    <button type="button" class="nav-item" data-vista="vista-crear">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19Zm4 10.5h-3v3a1 1 0 0 1-2 0v-3H8a1 1 0 0 1 0-2h3V8a1 1 0 0 1 2 0v3h3a1 1 0 0 1 0 2Z"/>
+      </svg>
+      <span>Crear</span>
+    </button>
+
+    <button type="button" class="nav-item" data-vista="vista-progreso">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M6 4h12v5a6 6 0 0 1-5 5.91V18h3.5a1 1 0 1 1 0 2h-9a1 1 0 1 1 0-2H11v-3.09A6 6 0 0 1 6 9V4Zm-2 1h1v3.5A3.5 3.5 0 0 1 2.5 5H4Zm16 0h1.5A3.5 3.5 0 0 1 18 8.5V5h2Z"/>
+      </svg>
+      <span>Progreso</span>
+    </button>
   </nav>
 
-  <script src="app.js"></script>
+  <script src="./app.js"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js')
-          .then((reg) => console.log('Service Worker registrado:', reg.scope))
-          .catch((err) => console.error('Error al registrar SW:', err));
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
   </script>

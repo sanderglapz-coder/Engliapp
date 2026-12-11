@@ -426,3 +426,24 @@ const puntosHeader = document.getElementById('puntos-header');
 if (puntosHeader) puntosHeader.textContent = puntos;
 renderizarCategorias();
 mostrarTarjeta();
+
+const CLAVE_TEMA = 'engliapp_modo_oscuro';
+const btnTema = document.getElementById('btn-tema');
+
+function aplicarTema(oscuro) {
+  document.body.classList.toggle('modo-oscuro', oscuro);
+  if (btnTema) {
+    btnTema.textContent = oscuro ? '☀️' : '🌙';
+  }
+}
+
+const temaGuardado = localStorage.getItem(CLAVE_TEMA) === 'true';
+aplicarTema(temaGuardado);
+
+if (btnTema) {
+  btnTema.addEventListener('click', () => {
+    const activarOscuro = !document.body.classList.contains('modo-oscuro');
+    localStorage.setItem(CLAVE_TEMA, String(activarOscuro));
+    aplicarTema(activarOscuro);
+  });
+}

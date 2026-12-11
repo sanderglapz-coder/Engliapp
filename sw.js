@@ -1,4 +1,4 @@
-const CACHE_NAME = 'engliapp-v13';
+const CACHE_NAME = 'engliapp-v15';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -35,3 +35,7 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
+
+
+
