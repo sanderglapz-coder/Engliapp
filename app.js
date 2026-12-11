@@ -34,8 +34,8 @@ function obtenerVocabularioFiltrado() {
 const barraCategorias = document.getElementById('barra-categorias');
 const selectCategoria = document.getElementById('select-categoria');
 const filtroGestionCategoria = document.getElementById('filtro-gestion-categoria');
-const listaPalabrasGestion = document.getElementById('lista-palabras-gestion');
-const listaCategoriasGestion = document.getElementById('lista-categorias-gestion');
+const listaPalabrasGestion = document.getElementById('lista-palabras-gestion') || document.getElementById('lista-palabras');
+const listaCategoriasGestion = document.getElementById('lista-categorias-gestion') || document.getElementById('lista-categorias');
 
 function sincronizarSelectsCategorias() {
   if (selectCategoria) {
@@ -201,7 +201,14 @@ function renderizarCategorias() {
 // 3. Navegación entre pantallas
 const botonesNav = document.querySelectorAll('.nav-item');
 const vistas = document.querySelectorAll('.vista');
-const tituloPantalla = document.getElementById('titulo-pantalla');
+const tituloPantalla = document.getElementById('titulo-pantalla') || document.querySelector('.app-header h1');
+
+const titulosPorVista = {
+  'vista-aprender': 'Vocabulario',
+  'vista-quiz': 'Quiz',
+  'vista-crear': 'Crear',
+  'vista-progreso': 'Progreso'
+};
 
 botonesNav.forEach(boton => {
   boton.addEventListener('click', () => {
@@ -214,7 +221,7 @@ botonesNav.forEach(boton => {
     if (vistaDestino) vistaDestino.classList.add('activa');
 
     if (tituloPantalla) {
-      tituloPantalla.textContent = boton.getAttribute('data-titulo');
+      tituloPantalla.textContent = boton.getAttribute('data-titulo') || titulosPorVista[vistaId] || 'Vocabulario';
     }
 
     if (vistaId === 'vista-aprender') {
@@ -229,31 +236,31 @@ botonesNav.forEach(boton => {
 
 // 4. Lógica de las Flashcards
 const flashcard = document.getElementById('flashcard');
-const palabraEn = document.getElementById('palabra-en');
-const palabraEs = document.getElementById('palabra-es');
-const ejemploEn = document.getElementById('ejemplo-en');
+const palabraEn = document.getElementById('palabra-en') || document.getElementById('palabra-ingles');
+const palabraEs = document.getElementById('palabra-es') || document.getElementById('palabra-espanol');
+const ejemploEn = document.getElementById('ejemplo-en') || document.getElementById('ejemplo-texto');
 
 function mostrarTarjeta() {
   const lista = obtenerVocabularioFiltrado();
   if (flashcard) flashcard.classList.remove('volteada');
 
   if (lista.length === 0) {
-    palabraEn.textContent = "Sin palabras";
-    palabraEs.textContent = "Agrega una en 'Crear'";
-    ejemploEn.textContent = `"No hay tarjetas en ${categoriaActiva} todavía."`;
+    if (palabraEn) palabraEn.textContent = "Sin palabras";
+    if (palabraEs) palabraEs.textContent = "Agrega una en 'Crear'";
+    if (ejemploEn) ejemploEn.textContent = `"No hay tarjetas en ${categoriaActiva} todavía."`;
     return;
   }
 
   if (indiceActual >= lista.length) indiceActual = 0;
   const item = lista[indiceActual];
-  palabraEn.textContent = item.en;
-  palabraEs.textContent = item.es;
-  ejemploEn.textContent = `"${item.ejemplo}"`;
+  if (palabraEn) palabraEn.textContent = item.en;
+  if (palabraEs) palabraEs.textContent = item.es;
+  if (ejemploEn) ejemploEn.textContent = `"${item.ejemplo}"`;
 }
 
 if (flashcard) {
   flashcard.addEventListener('click', (e) => {
-    if (e.target.id !== 'btn-audio') {
+    if (!e.target.closest('#btn-audio')) {
       flashcard.classList.toggle('volteada');
     }
   });
@@ -289,8 +296,8 @@ const inputCategoria = document.getElementById('input-categoria');
 const feedbackCategoria = document.getElementById('feedback-categoria');
 
 const formPalabra = document.getElementById('form-palabra');
-const inputEn = document.getElementById('input-en');
-const inputEs = document.getElementById('input-es');
+const inputEn = document.getElementById('input-en') || document.getElementById('input-ingles');
+const inputEs = document.getElementById('input-es') || document.getElementById('input-espanol');
 const inputEjemplo = document.getElementById('input-ejemplo');
 const feedbackPalabra = document.getElementById('feedback-palabra');
 
@@ -303,8 +310,10 @@ formCategoria?.addEventListener('submit', (e) => {
 
   const yaExiste = categorias.some(c => c.toLowerCase() === nombre.toLowerCase());
   if (yaExiste) {
-    feedbackCategoria.textContent = "Esa categoría ya existe.";
-    feedbackCategoria.style.color = "#dc2626";
+    if (feedbackCategoria) {
+      feedbackCategoria.textContent = "Esa categoría ya existe.";
+      feedbackCategoria.style.color = "#dc2626";
+    }
     return;
   }
 
@@ -313,16 +322,18 @@ formCategoria?.addEventListener('submit', (e) => {
   renderizarCategorias();
   if (selectCategoria) selectCategoria.value = nombre;
   inputCategoria.value = '';
-  feedbackCategoria.textContent = `Categoría "${nombre}" guardada ✅`;
-  feedbackCategoria.style.color = "#16a34a";
+  if (feedbackCategoria) {
+    feedbackCategoria.textContent = `Categoría "${nombre}" guardada ✅`;
+    feedbackCategoria.style.color = "#16a34a";
+  }
 });
 
 formPalabra?.addEventListener('submit', (e) => {
   e.preventDefault();
   const cat = selectCategoria ? selectCategoria.value : '';
-  const en = inputEn.value.trim();
-  const es = inputEs.value.trim();
-  const ejemplo = inputEjemplo.value.trim() || `This is a ${en.toLowerCase()}.`;
+  const en = inputEn ? inputEn.value.trim() : '';
+  const es = inputEs ? inputEs.value.trim() : '';
+  const ejemplo = inputEjemplo ? (inputEjemplo.value.trim() || `This is a ${en.toLowerCase()}.`) : `This is a ${en.toLowerCase()}.`;
 
   if (!cat || !en || !es) return;
 
@@ -333,30 +344,32 @@ formPalabra?.addEventListener('submit', (e) => {
   if (selectCategoria) selectCategoria.value = cat;
   renderizarGestionPalabras();
   renderizarGestionCategorias();
-  feedbackPalabra.textContent = `"${en}" agregada a ${cat} 🎉`;
-  feedbackPalabra.style.color = "#16a34a";
+  if (feedbackPalabra) {
+    feedbackPalabra.textContent = `"${en}" agregada a ${cat} 🎉`;
+    feedbackPalabra.style.color = "#16a34a";
+  }
 });
 
 // 6. Lógica del Quiz
-const quizPregunta = document.getElementById('quiz-pregunta');
-const quizOpciones = document.getElementById('quiz-opciones');
-const quizFeedback = document.getElementById('quiz-feedback');
+const quizPregunta = document.getElementById('quiz-pregunta') || document.getElementById('pregunta-quiz');
+const quizOpciones = document.getElementById('quiz-opciones') || document.getElementById('opciones-quiz');
+const quizFeedback = document.getElementById('quiz-feedback') || document.getElementById('feedback-quiz');
 
 function generarQuiz() {
   if (!quizPregunta || !quizOpciones) return;
-  quizFeedback.textContent = '';
+  if (quizFeedback) quizFeedback.textContent = '';
   quizOpciones.innerHTML = '';
 
   if (vocabulario.length === 0) {
     quizPregunta.textContent = 'Sin palabras';
-    quizFeedback.textContent = 'Agrega palabras en "Crear" para jugar.';
+    if (quizFeedback) quizFeedback.textContent = 'Agrega palabras en "Crear" para jugar.';
     return;
   }
 
   const bancoPrincipal = obtenerVocabularioFiltrado();
   const fuentePregunta = bancoPrincipal.length > 0 ? bancoPrincipal : vocabulario;
   const correcta = fuentePregunta[Math.floor(Math.random() * fuentePregunta.length)];
-  quizPregunta.textContent = correcta.es;
+  quizPregunta.textContent = `¿Cómo se dice en inglés "${correcta.es}"?`;
 
   let opciones = [correcta];
   while (opciones.length < 3 && opciones.length < vocabulario.length) {
@@ -378,13 +391,17 @@ function generarQuiz() {
 
       if (opcion.en === correcta.en) {
         btn.classList.add('correcta');
-        quizFeedback.textContent = '¡Correcto! +10 puntos 🎉';
-        quizFeedback.style.color = '#16a34a';
+        if (quizFeedback) {
+          quizFeedback.textContent = '¡Correcto! +10 puntos 🎉';
+          quizFeedback.style.color = '#16a34a';
+        }
         sumarPuntos(10);
       } else {
         btn.classList.add('incorrecta');
-        quizFeedback.textContent = `Incorrecto. Era "${correcta.en}"`;
-        quizFeedback.style.color = '#dc2626';
+        if (quizFeedback) {
+          quizFeedback.textContent = `Incorrecto. Era "${correcta.en}"`;
+          quizFeedback.style.color = '#dc2626';
+        }
       }
 
       setTimeout(generarQuiz, 1500);
@@ -395,11 +412,15 @@ function generarQuiz() {
 }
 
 // 7. Sistema de Puntos y Progreso
+function formatearPuntos(valor) {
+  return `★ ${valor}`;
+}
+
 function sumarPuntos(cantidad) {
   puntos += cantidad;
   localStorage.setItem('engliapp_puntos', puntos);
   const puntosHeader = document.getElementById('puntos-header');
-  if (puntosHeader) puntosHeader.textContent = puntos;
+  if (puntosHeader) puntosHeader.textContent = formatearPuntos(puntos);
 }
 
 function actualizarPantallaProgreso() {
@@ -413,17 +434,18 @@ function actualizarPantallaProgreso() {
   else nivelTexto.textContent = 'Nivel: Avanzado 👑';
 }
 
-document.getElementById('btn-reiniciar')?.addEventListener('click', () => {
+const btnReiniciar = document.getElementById('btn-reiniciar') || document.getElementById('btn-reiniciar-progreso');
+btnReiniciar?.addEventListener('click', () => {
   puntos = 0;
   localStorage.setItem('engliapp_puntos', 0);
   const puntosHeader = document.getElementById('puntos-header');
-  if (puntosHeader) puntosHeader.textContent = 0;
+  if (puntosHeader) puntosHeader.textContent = formatearPuntos(0);
   actualizarPantallaProgreso();
 });
 
 // Inicializar app
 const puntosHeader = document.getElementById('puntos-header');
-if (puntosHeader) puntosHeader.textContent = puntos;
+if (puntosHeader) puntosHeader.textContent = formatearPuntos(puntos);
 renderizarCategorias();
 mostrarTarjeta();
 
