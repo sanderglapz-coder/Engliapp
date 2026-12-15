@@ -49,7 +49,7 @@ body {
   width: 100%;
   max-width: 100%;
   overflow-x: hidden;
-  font-size: 18px;
+  font-size: 16px;
 }
 
 body {
@@ -58,29 +58,31 @@ body {
   display: flex;
   flex-direction: column;
   height: 100dvh;
+  max-height: 100dvh;
   overflow: hidden;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* Encabezado limpio con buen espacio entre marca y controles */
+/* Encabezado compacto */
 .app-header {
   background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
   color: #ffffff;
-  padding: 12px 16px;
-  min-height: 70px;
+  padding: 10px 14px;
+  min-height: 58px;
   width: 100%;
   max-width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow: 0 6px 18px rgba(5, 150, 105, 0.18);
+  flex-shrink: 0;
 }
 
 body.modo-frase-pantalla-completa .app-header {
-  min-height: 60px;
-  padding: 9px 14px;
+  min-height: 52px;
+  padding: 8px 12px;
 }
 
 .brand-header {
@@ -91,7 +93,7 @@ body.modo-frase-pantalla-completa .app-header {
 }
 
 .brand-name {
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1;
@@ -99,13 +101,13 @@ body.modo-frase-pantalla-completa .app-header {
 }
 
 body.modo-frase-pantalla-completa .brand-name {
-  font-size: 1.08rem;
+  font-size: 1.05rem;
 }
 
 .header-controles {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   flex-shrink: 0;
 }
 
@@ -113,10 +115,10 @@ body.modo-frase-pantalla-completa .brand-name {
   background: rgba(255, 255, 255, 0.16);
   color: #ffffff;
   border: 1.5px solid rgba(255, 255, 255, 0.28);
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -125,21 +127,15 @@ body.modo-frase-pantalla-completa .brand-name {
   backdrop-filter: blur(6px);
 }
 
-body.modo-frase-pantalla-completa .btn-tema {
-  width: 34px;
-  height: 34px;
-  font-size: 0.88rem;
-}
-
 .badge-racha,
 .badge-puntos {
   background: rgba(255, 255, 255, 0.18);
   border: 1.5px solid rgba(255, 255, 255, 0.28);
-  padding: 0 10px;
-  height: 38px;
+  padding: 0 9px;
+  height: 34px;
   border-radius: 999px;
   font-weight: 800;
-  font-size: 0.86rem;
+  font-size: 0.82rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -153,19 +149,12 @@ body.modo-frase-pantalla-completa .btn-tema {
   background: rgba(255, 255, 255, 0.24);
 }
 
-body.modo-frase-pantalla-completa .badge-racha,
-body.modo-frase-pantalla-completa .badge-puntos {
-  height: 34px;
-  padding: 0 9px;
-  font-size: 0.8rem;
-}
-
-/* Área principal */
+/* Área principal ajustada para caber completa */
 .app-content {
   flex: 1;
   width: 100%;
   max-width: 100%;
-  padding: 14px 16px 18px;
+  padding: 8px 12px 10px;
   overflow-y: auto;
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
@@ -174,72 +163,53 @@ body.modo-frase-pantalla-completa .badge-puntos {
   flex-direction: column;
 }
 
-body.modo-frase-pantalla-completa .app-content {
-  padding: 10px 12px 10px;
-}
-
 .vista {
   display: none;
   flex-direction: column;
   width: 100%;
   max-width: 100%;
   flex: 1;
+  min-height: 0;
 }
 
 .vista.activa {
   display: flex;
 }
 
-/* Menú de categorías en una sola fila compacta y limpia */
+/* Menú de categorías en una sola fila compacta */
 .barra-categorias {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   width: 100%;
   max-width: 100%;
   overflow-x: auto;
-  scroll-padding-inline: 12px;
-  padding: 2px 4px 10px;
-  margin-bottom: 8px;
+  scroll-padding-inline: 10px;
+  padding: 0 2px 4px;
+  margin-bottom: 6px;
   scrollbar-width: none;
+  flex-shrink: 0;
 }
 
 .barra-categorias::-webkit-scrollbar {
   display: none;
 }
 
-.barra-categorias::after {
-  content: "";
-  flex: 0 0 8px;
-}
-
-body.modo-frase-pantalla-completa .barra-categorias {
-  padding: 0 2px 6px;
-  margin-bottom: 6px;
-  gap: 6px;
-}
-
 .categoria-btn {
   background-color: var(--bg-card);
   color: var(--text-sub);
   border: 2px solid var(--border-color);
-  padding: 9px 14px;
-  min-height: 44px;
+  padding: 6px 12px;
+  min-height: 36px;
   border-radius: 999px;
-  font-size: 0.9rem;
+  font-size: 0.84rem;
   font-weight: 800;
   white-space: nowrap;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 5px;
   flex-shrink: 0;
-}
-
-body.modo-frase-pantalla-completa .categoria-btn {
-  min-height: 36px;
-  padding: 6px 12px;
-  font-size: 0.84rem;
 }
 
 .categoria-btn.activa {
@@ -252,16 +222,11 @@ body.modo-frase-pantalla-completa .categoria-btn {
 .progreso-vocabulario {
   background: var(--bg-card);
   border: 1.5px solid var(--border-light);
-  border-radius: 14px;
-  padding: 10px 12px;
-  margin-bottom: 10px;
-  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
-}
-
-body.modo-frase-pantalla-completa .progreso-vocabulario {
+  border-radius: 12px;
   padding: 7px 10px;
   margin-bottom: 6px;
-  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+  flex-shrink: 0;
 }
 
 .progreso-vocabulario-meta {
@@ -269,11 +234,11 @@ body.modo-frase-pantalla-completa .progreso-vocabulario {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .progreso-etiqueta {
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   font-weight: 700;
   color: var(--text-sub);
   overflow: hidden;
@@ -282,7 +247,7 @@ body.modo-frase-pantalla-completa .progreso-vocabulario {
 }
 
 .progreso-cifra {
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   font-weight: 800;
   color: var(--emerald);
   white-space: nowrap;
@@ -291,7 +256,7 @@ body.modo-frase-pantalla-completa .progreso-vocabulario {
 
 .progreso-track {
   width: 100%;
-  height: 7px;
+  height: 6px;
   border-radius: 999px;
   background: var(--bg-soft);
   border: 1px solid var(--border-light);
@@ -309,19 +274,20 @@ body.modo-frase-pantalla-completa .progreso-vocabulario {
 .instruccion {
   text-align: center;
   color: var(--text-muted);
-  font-size: 0.9rem;
-  margin: 4px 0 10px;
+  font-size: 0.8rem;
+  margin: 2px 0 6px;
   font-weight: 600;
+  flex-shrink: 0;
 }
 
-/* Tarjeta */
+/* Tarjeta flexible para adaptarse al alto restante */
 .flashcard {
   perspective: 1200px;
   flex: 1;
   width: 100%;
   max-width: 100%;
-  min-height: 240px;
-  margin-bottom: 14px;
+  min-height: 150px;
+  margin-bottom: 8px;
   cursor: pointer;
 }
 
@@ -345,50 +311,50 @@ body.modo-frase-pantalla-completa .progreso-vocabulario {
   height: 100%;
   backface-visibility: hidden;
   background: var(--bg-card);
-  border-radius: 24px;
+  border-radius: 20px;
   box-shadow: var(--shadow-flash);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 20px 18px;
+  padding: 14px 14px;
   overflow-y: auto;
 }
 
 .flashcard-back {
   background: var(--emerald-soft);
-  border: 3px solid var(--emerald-border);
+  border: 2.5px solid var(--emerald-border);
   transform: rotateY(180deg);
 }
 
 .etiqueta {
-  font-size: 0.85rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 1.4px;
+  letter-spacing: 1.2px;
   color: var(--text-muted);
   font-weight: 800;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .flashcard h2 {
-  font-size: 2.1rem;
+  font-size: 1.75rem;
   font-weight: 800;
   color: var(--text-main);
-  margin-bottom: 14px;
+  margin-bottom: 10px;
   max-width: 100%;
   word-break: break-word;
 }
 
 .flashcard h2.es-frase {
-  font-size: 1.45rem;
-  line-height: 1.28;
-  margin-bottom: 10px;
+  font-size: 1.25rem;
+  line-height: 1.25;
+  margin-bottom: 8px;
 }
 
 .fonetica {
-  font-size: 0.92rem;
+  font-size: 0.85rem;
   color: var(--text-muted);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   font-weight: 600;
 }
 
@@ -396,13 +362,13 @@ body.modo-frase-pantalla-completa .progreso-vocabulario {
   background: var(--bg-soft);
   color: var(--text-sub);
   border: 1.5px solid var(--border-light);
-  padding: 6px 14px;
+  padding: 4px 12px;
   border-radius: 999px;
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
   max-width: 96%;
-  line-height: 1.3;
+  line-height: 1.25;
 }
 
 .flashcard-back .uso-badge {
@@ -419,26 +385,20 @@ body.modo-oscuro .flashcard-back .uso-badge {
 .ejemplo {
   font-style: italic;
   color: var(--text-sub);
-  font-size: 1rem;
-  line-height: 1.45;
+  font-size: 0.9rem;
+  line-height: 1.35;
   max-width: 95%;
 }
-/* Modo frase con estética propia integrada a EngliApp */
+/* Modo frase */
 .zona-frase {
   background: var(--bg-card);
   border: 2px solid var(--border-light);
-  border-radius: 24px;
+  border-radius: 20px;
   box-shadow: var(--shadow-card);
-  padding: 20px 16px;
-  margin-bottom: 16px;
+  padding: 12px;
+  margin-bottom: 8px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
-}
-
-body.modo-frase-pantalla-completa .zona-frase {
-  padding: 12px 10px;
-  margin-bottom: 0;
   gap: 8px;
   flex: 1;
   min-height: 0;
@@ -446,34 +406,23 @@ body.modo-frase-pantalla-completa .zona-frase {
 }
 
 .titulo-escucha {
-  font-size: 1.35rem;
+  font-size: 1.05rem;
   font-weight: 800;
-  line-height: 1.25;
+  line-height: 1.15;
   color: var(--text-main);
   text-align: center;
-}
-
-body.modo-frase-pantalla-completa .titulo-escucha {
-  font-size: 1.05rem;
-  line-height: 1.15;
 }
 
 .controles-audio-frase {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 14px;
-  margin: 2px 0;
-}
-
-body.modo-frase-pantalla-completa .controles-audio-frase {
   gap: 10px;
-  margin: 0;
 }
 
 .btn-audio-cuadro {
   border: 2px solid var(--emerald-border);
-  border-radius: 18px;
+  border-radius: 14px;
   background: var(--emerald-soft);
   color: var(--emerald-dark);
   box-shadow: var(--shadow-card);
@@ -481,40 +430,25 @@ body.modo-frase-pantalla-completa .controles-audio-frase {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.12s ease, background-color 0.2s ease;
 }
 
 body.modo-oscuro .btn-audio-cuadro {
   color: var(--emerald-light);
 }
 
-.btn-audio-cuadro:active {
-  transform: scale(0.97);
-}
-
 .btn-audio-cuadro.principal {
-  width: 108px;
-  height: 86px;
-}
-
-body.modo-frase-pantalla-completa .btn-audio-cuadro.principal {
   width: 78px;
-  height: 56px;
+  height: 54px;
 }
 
 .btn-audio-cuadro.principal svg {
-  width: 38px;
-  height: 38px;
-}
-
-body.modo-frase-pantalla-completa .btn-audio-cuadro.principal svg {
   width: 28px;
   height: 28px;
 }
 
 .btn-audio-cuadro.lento {
-  width: 84px;
-  height: 74px;
+  width: 64px;
+  height: 48px;
   gap: 4px;
   padding: 0 8px;
   background: var(--bg-soft);
@@ -522,64 +456,46 @@ body.modo-frase-pantalla-completa .btn-audio-cuadro.principal svg {
   color: var(--text-sub);
 }
 
-body.modo-frase-pantalla-completa .btn-audio-cuadro.lento {
-  width: 64px;
-  height: 50px;
-}
-
 .btn-audio-cuadro.lento .icono-tortuga {
-  font-size: 1.2rem;
+  font-size: 1rem;
   line-height: 1;
 }
 
 .btn-audio-cuadro.lento svg {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
 }
 
 .bandeja-frase {
-  min-height: 112px;
-  padding: 14px 12px;
+  min-height: 64px;
+  padding: 8px;
   background: var(--bg-soft);
   border: 2px dashed var(--border-color);
-  border-radius: 18px;
+  border-radius: 14px;
   display: flex;
   flex-wrap: wrap;
   align-content: flex-start;
   justify-content: center;
-  gap: 10px;
-}
-
-body.modo-frase-pantalla-completa .bandeja-frase {
-  min-height: 68px;
-  padding: 8px;
   gap: 6px;
-  border-radius: 14px;
 }
 
 .banco-palabras-frase {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
-  min-height: 92px;
-  padding: 4px 0;
-}
-
-body.modo-frase-pantalla-completa .banco-palabras-frase {
-  min-height: 62px;
-  padding: 2px 0;
   gap: 6px;
+  min-height: 56px;
+  padding: 2px 0;
 }
 
 .ficha-palabra {
   background: var(--bg-card);
   color: var(--text-main);
   border: 2px solid var(--border-color);
-  border-radius: 14px;
-  padding: 11px 16px;
-  min-height: 50px;
-  font-size: 1.05rem;
+  border-radius: 12px;
+  padding: 6px 11px;
+  min-height: 36px;
+  font-size: 0.9rem;
   font-weight: 700;
   box-shadow: 0 3px 8px rgba(15, 23, 42, 0.05);
   cursor: pointer;
@@ -589,120 +505,90 @@ body.modo-frase-pantalla-completa .banco-palabras-frase {
   user-select: none;
 }
 
-.ficha-palabra:active {
-  transform: scale(0.97);
-  border-color: var(--emerald);
-}
-
 .ficha-hueco {
   background: var(--bg-soft);
   color: transparent;
   border: 2px dashed var(--border-light);
-  border-radius: 14px;
-  padding: 11px 16px;
-  min-height: 50px;
-  font-size: 1.05rem;
+  border-radius: 12px;
+  padding: 6px 11px;
+  min-height: 36px;
+  font-size: 0.9rem;
   font-weight: 700;
   pointer-events: none;
   user-select: none;
 }
 
-body.modo-frase-pantalla-completa .ficha-palabra,
-body.modo-frase-pantalla-completa .ficha-hueco {
-  padding: 6px 11px;
-  min-height: 36px;
-  font-size: 0.9rem;
-  border-radius: 12px;
-}
-
 .feedback-frase {
   text-align: center;
-  font-size: 0.98rem;
+  font-size: 0.88rem;
   font-weight: 800;
-  min-height: 24px;
-}
-
-body.modo-frase-pantalla-completa .feedback-frase {
   min-height: 18px;
-  font-size: 0.9rem;
-  line-height: 1.2;
 }
 
 .btn-comprobar-duolingo {
   width: 100%;
-  min-height: 64px;
+  min-height: 46px;
   border: none;
-  border-radius: 18px;
+  border-radius: 14px;
   background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
   color: #ffffff;
   box-shadow: 0 6px 16px rgba(5, 150, 105, 0.28);
-  font-size: 1.08rem;
+  font-size: 0.95rem;
   font-weight: 800;
   letter-spacing: 0.6px;
   cursor: pointer;
 }
 
-body.modo-frase-pantalla-completa .btn-comprobar-duolingo {
-  min-height: 48px;
-  border-radius: 14px;
-  font-size: 0.98rem;
-}
-
-.btn-comprobar-duolingo:active {
-  transform: scale(0.99);
-}
-
-/* Botones grandes y adaptables */
 .btn-audio {
   background: var(--emerald-soft);
   color: var(--emerald-dark);
   border: none;
-  padding: 16px 26px;
-  min-height: 64px;
+  padding: 10px 18px;
+  min-height: 44px;
   max-width: 100%;
   border-radius: 999px;
-  font-size: 1.08rem;
+  font-size: 0.95rem;
   font-weight: 800;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 body.modo-oscuro .btn-audio {
   color: var(--emerald-light);
 }
 
-/* Controles Anterior / Siguiente compactos y equilibrados */
+/* Controles Anterior / Siguiente compactos */
 .controles-tarjeta {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
   max-width: 100%;
+  flex-shrink: 0;
 }
 
 .controles-tarjeta .btn-primario,
 .controles-tarjeta .btn-secundario {
   flex: 1 1 0;
   min-width: 0;
-  padding: 12px 14px;
-  min-height: 52px;
-  border-radius: 14px;
-  font-size: 0.98rem;
+  padding: 10px 12px;
+  min-height: 44px;
+  border-radius: 12px;
+  font-size: 0.92rem;
   font-weight: 800;
-  letter-spacing: -0.01em;
 }
 
 .btn-primario,
 .btn-secundario,
 .btn-peligro {
   min-width: 0;
-  padding: 20px 16px;
-  min-height: 68px;
+  padding: 14px;
+  min-height: 48px;
   border: none;
-  border-radius: 18px;
-  font-size: 1.05rem;
+  border-radius: 14px;
+  font-size: 0.95rem;
   font-weight: 800;
   cursor: pointer;
   display: inline-flex;
@@ -726,7 +612,7 @@ body.modo-oscuro .btn-audio {
 .btn-peligro {
   background-color: #fee2e2;
   color: #dc2626;
-  margin-top: 22px;
+  margin-top: 16px;
   width: 100%;
 }
 
@@ -738,17 +624,17 @@ body.modo-oscuro .btn-peligro {
 /* Tarjetas generales y Quiz */
 .card {
   background: var(--bg-card);
-  padding: 20px;
+  padding: 16px;
   width: 100%;
   max-width: 100%;
-  border-radius: 22px;
+  border-radius: 20px;
   box-shadow: var(--shadow-card);
 }
 
 .pregunta-texto {
-  font-size: 1.5rem;
+  font-size: 1.3rem;
   font-weight: 800;
-  margin: 10px 0 20px;
+  margin: 8px 0 14px;
   color: var(--emerald);
   word-break: break-word;
 }
@@ -756,18 +642,18 @@ body.modo-oscuro .btn-peligro {
 .opciones-grid {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
 
 .opcion-btn {
-  padding: 22px 20px;
-  min-height: 84px;
+  padding: 14px 16px;
+  min-height: 54px;
   width: 100%;
-  border: 2.5px solid var(--border-light);
+  border: 2px solid var(--border-light);
   background: var(--bg-card);
   color: var(--text-main);
-  border-radius: 18px;
-  font-size: 1.1rem;
+  border-radius: 14px;
+  font-size: 1rem;
   font-weight: 700;
   text-align: left;
   cursor: pointer;
@@ -786,46 +672,46 @@ body.modo-oscuro .btn-peligro {
 }
 
 .feedback {
-  margin-top: 14px;
+  margin-top: 10px;
   font-weight: 800;
-  font-size: 1rem;
+  font-size: 0.92rem;
   text-align: center;
-  min-height: 24px;
+  min-height: 20px;
 }
 
 /* Formularios */
 #vista-crear {
-  gap: 16px;
-  padding-bottom: 24px;
+  gap: 12px;
+  padding-bottom: 16px;
 }
 
 .form-card h2 {
-  font-size: 1.25rem;
-  margin-bottom: 14px;
+  font-size: 1.15rem;
+  margin-bottom: 10px;
   color: var(--text-main);
 }
 
 .formulario {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
 }
 
 .formulario label {
-  font-size: 0.95rem;
+  font-size: 0.88rem;
   font-weight: 700;
   color: var(--text-sub);
 }
 
 .formulario input,
 .formulario select {
-  padding: 14px 16px;
-  min-height: 54px;
+  padding: 10px 12px;
+  min-height: 44px;
   width: 100%;
   max-width: 100%;
   border: 2px solid var(--border-color);
-  border-radius: 14px;
-  font-size: 1rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
   background-color: var(--bg-soft);
   color: var(--text-main);
 }
@@ -841,57 +727,57 @@ body.modo-oscuro .btn-peligro {
   background-color: var(--emerald-dark);
   color: #ffffff;
   border: none;
-  padding: 24px 18px;
-  min-height: 88px;
+  padding: 14px;
+  min-height: 50px;
   width: 100%;
-  border-radius: 18px;
-  font-size: 1.15rem;
+  border-radius: 14px;
+  font-size: 1rem;
   font-weight: 800;
   cursor: pointer;
-  margin-top: 6px;
+  margin-top: 4px;
 }
 
 .feedback-pequeno {
-  margin-top: 10px;
-  font-size: 0.95rem;
+  margin-top: 6px;
+  font-size: 0.88rem;
   font-weight: 700;
-  min-height: 22px;
+  min-height: 18px;
 }
 
-/* Listas de gestión y botones de borrar */
+/* Listas de gestión */
 .lista-gestion {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-top: 14px;
+  gap: 8px;
+  margin-top: 10px;
 }
 
 .item-gestion {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  padding: 14px;
+  gap: 10px;
+  padding: 10px 12px;
   background-color: var(--bg-soft);
   border: 2px solid var(--border-light);
-  border-radius: 16px;
+  border-radius: 14px;
 }
 
 .item-gestion-info {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
   min-width: 0;
 }
 
 .item-gestion-info strong {
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   color: var(--text-main);
   word-break: break-word;
 }
 
 .item-gestion-info span {
-  font-size: 0.9rem;
+  font-size: 0.82rem;
   color: var(--text-sub);
   font-weight: 600;
 }
@@ -900,10 +786,10 @@ body.modo-oscuro .btn-peligro {
   background-color: #fee2e2;
   color: #dc2626;
   border: 2px solid #fecaca;
-  padding: 16px 20px;
-  min-height: 68px;
-  border-radius: 14px;
-  font-size: 1rem;
+  padding: 8px 12px;
+  min-height: 40px;
+  border-radius: 12px;
+  font-size: 0.85rem;
   font-weight: 800;
   cursor: pointer;
   flex-shrink: 0;
@@ -911,9 +797,9 @@ body.modo-oscuro .btn-peligro {
 
 .lista-vacia {
   color: var(--text-muted);
-  font-size: 0.95rem;
+  font-size: 0.88rem;
   font-weight: 600;
-  padding: 8px 0;
+  padding: 6px 0;
 }
 
 /* Progreso */
@@ -922,20 +808,20 @@ body.modo-oscuro .btn-peligro {
 }
 
 .circulo-puntos {
-  width: 150px;
-  height: 150px;
+  width: 120px;
+  height: 120px;
   border-radius: 50%;
   background: var(--emerald-soft);
-  border: 7px solid var(--emerald);
+  border: 6px solid var(--emerald);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  margin: 22px auto;
+  margin: 14px auto;
 }
 
 .circulo-puntos span {
-  font-size: 2.2rem;
+  font-size: 1.8rem;
   font-weight: 800;
   color: var(--emerald);
 }
@@ -944,33 +830,34 @@ body.modo-oscuro .btn-peligro {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 8px 16px;
+  padding: 6px 14px;
   border-radius: 999px;
   background: var(--bg-soft);
   border: 1.5px solid var(--border-color);
-  font-size: 0.98rem;
+  font-size: 0.9rem;
   font-weight: 800;
   color: var(--text-main);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .nivel-texto {
-  font-size: 1.15rem;
+  font-size: 1rem;
   font-weight: 800;
   color: var(--text-sub);
 }
 
-/* Barra inferior con íconos SVG limpios */
+/* Barra inferior compacta para que siempre quede visible */
 .bottom-nav {
   display: flex;
   width: 100%;
   max-width: 100%;
   background: var(--bg-card);
   border-top: 2px solid var(--border-light);
-  padding-top: 10px;
-  padding-bottom: calc(14px + env(safe-area-inset-bottom));
-  min-height: 104px;
+  padding-top: 4px;
+  padding-bottom: calc(6px + env(safe-area-inset-bottom));
+  min-height: 62px;
   box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+  flex-shrink: 0;
 }
 
 body.modo-frase-pantalla-completa .bottom-nav {
@@ -982,10 +869,10 @@ body.modo-frase-pantalla-completa .bottom-nav {
   min-width: 0;
   background: none;
   border: none;
-  padding: 8px 4px;
-  min-height: 82px;
-  font-size: 0.85rem;
-  line-height: 1.15;
+  padding: 4px 2px;
+  min-height: 50px;
+  font-size: 0.75rem;
+  line-height: 1.1;
   font-weight: 700;
   color: var(--text-muted);
   cursor: pointer;
@@ -994,12 +881,12 @@ body.modo-frase-pantalla-completa .bottom-nav {
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 6px;
+  gap: 3px;
 }
 
 .nav-item svg {
-  width: 28px;
-  height: 28px;
+  width: 22px;
+  height: 22px;
   flex-shrink: 0;
 }
 
