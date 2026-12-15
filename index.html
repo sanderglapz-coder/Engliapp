@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#059669" />
   <meta name="description" content="Aplicación móvil para practicar vocabulario y frases en inglés con tarjetas, quiz y progreso." />
-  <title>EngliApp - Vocabulario</title>
+  <title>EngliApp</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
@@ -13,9 +13,12 @@
 </head>
 <body>
   <header class="app-header">
-    <h1 id="titulo-pantalla">Vocabulario</h1>
+    <div class="brand-header">
+      <span class="brand-name">EngliApp</span>
+    </div>
     <div class="header-controles">
       <button type="button" id="btn-tema" class="btn-tema" aria-label="Cambiar tema">🌙</button>
+      <div id="racha-header" class="badge-racha" title="Días de racha estudiando">🔥 1d</div>
       <div id="puntos-header" class="badge-puntos">★ 0</div>
     </div>
   </header>
@@ -24,6 +27,17 @@
     <!-- Vista Aprender -->
     <section id="vista-aprender" class="vista activa">
       <div id="barra-categorias" class="barra-categorias"></div>
+
+      <!-- Barra de progreso del avance en la lista actual -->
+      <div id="barra-progreso-vocabulario" class="progreso-vocabulario" aria-live="polite">
+        <div class="progreso-vocabulario-meta">
+          <span id="texto-progreso-categoria" class="progreso-etiqueta">Lista · Todas</span>
+          <span id="contador-progreso-vocabulario" class="progreso-cifra">1 / 9 · 11%</span>
+        </div>
+        <div class="progreso-track">
+          <div id="relleno-progreso-vocabulario" class="progreso-fill" style="width: 11%;"></div>
+        </div>
+      </div>
 
       <p id="instruccion-aprender" class="instruccion">Toca la tarjeta para ver la traducción</p>
 
@@ -154,7 +168,8 @@
           <span id="puntos-total">0</span>
           <small>pts</small>
         </div>
-        <p id="nivel-usuario" class="nivel-texto">Nivel 1 · Explorador</p>
+        <p id="racha-progreso" class="racha-detalle">🔥 Racha actual: 1 día</p>
+        <p id="nivel-usuario" class="nivel-texto">Nivel: Principiante 🌱</p>
         <button type="button" id="btn-reiniciar-progreso" class="btn-peligro">Reiniciar progreso</button>
       </div>
     </section>

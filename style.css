@@ -62,65 +62,102 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* Barra superior verde esmeralda */
+/* Encabezado limpio con buen espacio entre marca y controles */
 .app-header {
   background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
   color: #ffffff;
-  padding: 20px 18px;
-  min-height: 104px;
+  padding: 12px 16px;
+  min-height: 70px;
   width: 100%;
   max-width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
-  box-shadow: 0 4px 14px rgba(5, 150, 105, 0.28);
+  gap: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 6px 18px rgba(5, 150, 105, 0.18);
 }
 
-.app-header h1 {
-  font-size: 1.5rem;
-  font-weight: 800;
-  line-height: 1.15;
+body.modo-frase-pantalla-completa .app-header {
+  min-height: 60px;
+  padding: 9px 14px;
+}
+
+.brand-header {
+  display: inline-flex;
+  align-items: center;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  flex-shrink: 1;
+}
+
+.brand-name {
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
   white-space: nowrap;
+}
+
+body.modo-frase-pantalla-completa .brand-name {
+  font-size: 1.08rem;
 }
 
 .header-controles {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex-shrink: 0;
 }
 
 .btn-tema {
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.16);
   color: #ffffff;
-  border: 2px solid rgba(255, 255, 255, 0.35);
-  width: 64px;
-  height: 64px;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  font-size: 1.35rem;
+  font-size: 0.95rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   flex-shrink: 0;
+  backdrop-filter: blur(6px);
 }
 
+body.modo-frase-pantalla-completa .btn-tema {
+  width: 34px;
+  height: 34px;
+  font-size: 0.88rem;
+}
+
+.badge-racha,
 .badge-puntos {
-  background: rgba(255, 255, 255, 0.25);
-  padding: 14px 20px;
-  min-height: 64px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  padding: 0 10px;
+  height: 38px;
   border-radius: 999px;
   font-weight: 800;
-  font-size: 1.1rem;
+  font-size: 0.86rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 4px;
   white-space: nowrap;
   flex-shrink: 0;
+  backdrop-filter: blur(6px);
+}
+
+.badge-racha {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+body.modo-frase-pantalla-completa .badge-racha,
+body.modo-frase-pantalla-completa .badge-puntos {
+  height: 34px;
+  padding: 0 9px;
+  font-size: 0.8rem;
 }
 
 /* Área principal */
@@ -128,14 +165,17 @@ body {
   flex: 1;
   width: 100%;
   max-width: 100%;
-  padding: 16px;
-  padding-bottom: 22px;
+  padding: 14px 16px 18px;
   overflow-y: auto;
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
   min-height: 0;
   display: flex;
   flex-direction: column;
+}
+
+body.modo-frase-pantalla-completa .app-content {
+  padding: 10px 12px 10px;
 }
 
 .vista {
@@ -172,6 +212,12 @@ body {
   flex: 0 0 8px;
 }
 
+body.modo-frase-pantalla-completa .barra-categorias {
+  padding: 0 2px 6px;
+  margin-bottom: 6px;
+  gap: 6px;
+}
+
 .categoria-btn {
   background-color: var(--bg-card);
   color: var(--text-sub);
@@ -190,17 +236,81 @@ body {
   flex-shrink: 0;
 }
 
+body.modo-frase-pantalla-completa .categoria-btn {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 0.84rem;
+}
+
 .categoria-btn.activa {
   background-color: var(--emerald);
   color: #ffffff;
   border-color: var(--emerald);
 }
 
+/* Barra de progreso del avance en la lista actual */
+.progreso-vocabulario {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-light);
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+}
+
+body.modo-frase-pantalla-completa .progreso-vocabulario {
+  padding: 7px 10px;
+  margin-bottom: 6px;
+  border-radius: 12px;
+}
+
+.progreso-vocabulario-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.progreso-etiqueta {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-sub);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.progreso-cifra {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--emerald);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.progreso-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-light);
+  overflow: hidden;
+}
+
+.progreso-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--emerald-light), var(--emerald));
+  transition: width 0.28s ease;
+}
+
 .instruccion {
   text-align: center;
   color: var(--text-muted);
-  font-size: 0.95rem;
-  margin: 6px 0 12px;
+  font-size: 0.9rem;
+  margin: 4px 0 10px;
   font-weight: 600;
 }
 
@@ -210,8 +320,8 @@ body {
   flex: 1;
   width: 100%;
   max-width: 100%;
-  min-height: 250px;
-  margin-bottom: 16px;
+  min-height: 240px;
+  margin-bottom: 14px;
   cursor: pointer;
 }
 
@@ -326,6 +436,15 @@ body.modo-oscuro .flashcard-back .uso-badge {
   gap: 18px;
 }
 
+body.modo-frase-pantalla-completa .zona-frase {
+  padding: 12px 10px;
+  margin-bottom: 0;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+  justify-content: space-between;
+}
+
 .titulo-escucha {
   font-size: 1.35rem;
   font-weight: 800;
@@ -334,12 +453,22 @@ body.modo-oscuro .flashcard-back .uso-badge {
   text-align: center;
 }
 
+body.modo-frase-pantalla-completa .titulo-escucha {
+  font-size: 1.05rem;
+  line-height: 1.15;
+}
+
 .controles-audio-frase {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 14px;
   margin: 2px 0;
+}
+
+body.modo-frase-pantalla-completa .controles-audio-frase {
+  gap: 10px;
+  margin: 0;
 }
 
 .btn-audio-cuadro {
@@ -368,9 +497,19 @@ body.modo-oscuro .btn-audio-cuadro {
   height: 86px;
 }
 
+body.modo-frase-pantalla-completa .btn-audio-cuadro.principal {
+  width: 78px;
+  height: 56px;
+}
+
 .btn-audio-cuadro.principal svg {
   width: 38px;
   height: 38px;
+}
+
+body.modo-frase-pantalla-completa .btn-audio-cuadro.principal svg {
+  width: 28px;
+  height: 28px;
 }
 
 .btn-audio-cuadro.lento {
@@ -381,6 +520,11 @@ body.modo-oscuro .btn-audio-cuadro {
   background: var(--bg-soft);
   border-color: var(--border-color);
   color: var(--text-sub);
+}
+
+body.modo-frase-pantalla-completa .btn-audio-cuadro.lento {
+  width: 64px;
+  height: 50px;
 }
 
 .btn-audio-cuadro.lento .icono-tortuga {
@@ -406,6 +550,13 @@ body.modo-oscuro .btn-audio-cuadro {
   gap: 10px;
 }
 
+body.modo-frase-pantalla-completa .bandeja-frase {
+  min-height: 68px;
+  padding: 8px;
+  gap: 6px;
+  border-radius: 14px;
+}
+
 .banco-palabras-frase {
   display: flex;
   flex-wrap: wrap;
@@ -413,6 +564,12 @@ body.modo-oscuro .btn-audio-cuadro {
   gap: 10px;
   min-height: 92px;
   padding: 4px 0;
+}
+
+body.modo-frase-pantalla-completa .banco-palabras-frase {
+  min-height: 62px;
+  padding: 2px 0;
+  gap: 6px;
 }
 
 .ficha-palabra {
@@ -450,11 +607,25 @@ body.modo-oscuro .btn-audio-cuadro {
   user-select: none;
 }
 
+body.modo-frase-pantalla-completa .ficha-palabra,
+body.modo-frase-pantalla-completa .ficha-hueco {
+  padding: 6px 11px;
+  min-height: 36px;
+  font-size: 0.9rem;
+  border-radius: 12px;
+}
+
 .feedback-frase {
   text-align: center;
   font-size: 0.98rem;
   font-weight: 800;
   min-height: 24px;
+}
+
+body.modo-frase-pantalla-completa .feedback-frase {
+  min-height: 18px;
+  font-size: 0.9rem;
+  line-height: 1.2;
 }
 
 .btn-comprobar-duolingo {
@@ -471,6 +642,12 @@ body.modo-oscuro .btn-audio-cuadro {
   cursor: pointer;
 }
 
+body.modo-frase-pantalla-completa .btn-comprobar-duolingo {
+  min-height: 48px;
+  border-radius: 14px;
+  font-size: 0.98rem;
+}
+
 .btn-comprobar-duolingo:active {
   transform: scale(0.99);
 }
@@ -480,11 +657,11 @@ body.modo-oscuro .btn-audio-cuadro {
   background: var(--emerald-soft);
   color: var(--emerald-dark);
   border: none;
-  padding: 18px 30px;
-  min-height: 74px;
+  padding: 16px 26px;
+  min-height: 64px;
   max-width: 100%;
   border-radius: 999px;
-  font-size: 1.15rem;
+  font-size: 1.08rem;
   font-weight: 800;
   cursor: pointer;
   display: inline-flex;
@@ -497,23 +674,35 @@ body.modo-oscuro .btn-audio {
   color: var(--emerald-light);
 }
 
+/* Controles Anterior / Siguiente compactos y equilibrados */
 .controles-tarjeta {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   width: 100%;
   max-width: 100%;
+}
+
+.controles-tarjeta .btn-primario,
+.controles-tarjeta .btn-secundario {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 12px 14px;
+  min-height: 52px;
+  border-radius: 14px;
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
 }
 
 .btn-primario,
 .btn-secundario,
 .btn-peligro {
-  flex: 1;
   min-width: 0;
-  padding: 26px 16px;
-  min-height: 96px;
+  padding: 20px 16px;
+  min-height: 68px;
   border: none;
-  border-radius: 20px;
-  font-size: 1.15rem;
+  border-radius: 18px;
+  font-size: 1.05rem;
   font-weight: 800;
   cursor: pointer;
   display: inline-flex;
@@ -525,12 +714,13 @@ body.modo-oscuro .btn-audio {
 .btn-primario {
   background-color: var(--emerald);
   color: #ffffff;
-  box-shadow: 0 6px 16px rgba(5, 150, 105, 0.28);
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
 }
 
 .btn-secundario {
   background-color: var(--bg-secondary-btn);
   color: var(--text-main);
+  border: 1.5px solid var(--border-color);
 }
 
 .btn-peligro {
@@ -750,6 +940,20 @@ body.modo-oscuro .btn-peligro {
   color: var(--emerald);
 }
 
+.racha-detalle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  border: 1.5px solid var(--border-color);
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 10px;
+}
+
 .nivel-texto {
   font-size: 1.15rem;
   font-weight: 800;
@@ -767,6 +971,10 @@ body.modo-oscuro .btn-peligro {
   padding-bottom: calc(14px + env(safe-area-inset-bottom));
   min-height: 104px;
   box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+}
+
+body.modo-frase-pantalla-completa .bottom-nav {
+  display: none;
 }
 
 .nav-item {

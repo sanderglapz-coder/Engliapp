@@ -48,11 +48,70 @@ let indiceActual = 0;
 let puntos = parseInt(localStorage.getItem('engliapp_puntos')) || 0;
 let timerAvanceFrase = null;
 
+// Racha diaria en localStorage (se conserva al reiniciar puntos)
+const CLAVE_RACHA = 'engliapp_racha';
+
+function obtenerClaveDiaLocal(fecha = new Date()) {
+  const y = fecha.getFullYear();
+  const m = String(fecha.getMonth() + 1).padStart(2, '0');
+  const d = String(fecha.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function diferenciaDiasCalendario(claveA, claveB) {
+  const [ya, ma, da] = claveA.split('-').map(Number);
+  const [yb, mb, db] = claveB.split('-').map(Number);
+  const utcA = Date.UTC(ya, ma - 1, da);
+  const utcB = Date.UTC(yb, mb - 1, db);
+  return Math.round((utcB - utcA) / 86400000);
+}
+
+function actualizarRachaDiaria() {
+  const hoy = obtenerClaveDiaLocal();
+  const guardada = JSON.parse(localStorage.getItem(CLAVE_RACHA) || 'null');
+
+  let rachaActual = 1;
+  if (guardada && guardada.ultimaFecha) {
+    const diff = diferenciaDiasCalendario(guardada.ultimaFecha, hoy);
+    if (diff === 0) {
+      rachaActual = Math.max(1, parseInt(guardada.dias, 10) || 1);
+    } else if (diff === 1) {
+      rachaActual = (parseInt(guardada.dias, 10) || 1) + 1;
+    } else {
+      rachaActual = 1;
+    }
+  }
+
+  localStorage.setItem(CLAVE_RACHA, JSON.stringify({
+    dias: rachaActual,
+    ultimaFecha: hoy
+  }));
+
+  return rachaActual;
+}
+
+let rachaDias = actualizarRachaDiaria();
+
+function renderizarRacha() {
+  const rachaHeader = document.getElementById('racha-header');
+  if (rachaHeader) {
+    rachaHeader.textContent = `🔥 ${rachaDias}d`;
+  }
+  const rachaProgreso = document.getElementById('racha-progreso');
+  if (rachaProgreso) {
+    rachaProgreso.textContent = `🔥 Racha actual: ${rachaDias} ${rachaDias === 1 ? 'día' : 'días'}`;
+  }
+}
+
 function esElementoFrase(item) {
   if (!item) return false;
   if (item.tipo === 'frase' || item.type === 'phrase') return true;
   const palabras = (item.en || '').trim().split(/\s+/).length;
   return palabras > 3 || (item.en || '').length > 22;
+}
+
+function actualizarModoPantallaCompletaFrase(activo) {
+  document.body.classList.toggle('modo-frase-pantalla-completa', Boolean(activo));
 }
 
 function guardarDatos() {
@@ -253,14 +312,7 @@ function renderizarCategorias() {
 // 3. Navegación entre pantallas
 const botonesNav = document.querySelectorAll('.nav-item');
 const vistas = document.querySelectorAll('.vista');
-const tituloPantalla = document.getElementById('titulo-pantalla') || document.querySelector('.app-header h1');
-
-const titulosPorVista = {
-  'vista-aprender': 'Vocabulario',
-  'vista-quiz': 'Quiz',
-  'vista-crear': 'Crear',
-  'vista-progreso': 'Progreso'
-};
+const tituloPantalla = document.getElementById('titulo-pantalla');
 
 botonesNav.forEach(boton => {
   boton.addEventListener('click', () => {
@@ -269,12 +321,16 @@ botonesNav.forEach(boton => {
     boton.classList.add('active');
 
     const vistaId = boton.getAttribute('data-vista');
+    if (vistaId !== 'vista-aprender') {
+      actualizarModoPantallaCompletaFrase(false);
+    }
+
     vistas.forEach(v => v.classList.remove('activa'));
     const vistaDestino = document.getElementById(vistaId);
     if (vistaDestino) vistaDestino.classList.add('activa');
 
-    if (tituloPantalla) {
-      tituloPantalla.textContent = boton.getAttribute('data-titulo') || titulosPorVista[vistaId] || 'Vocabulario';
+    if (tituloPantalla && boton.getAttribute('data-titulo')) {
+      tituloPantalla.textContent = boton.getAttribute('data-titulo');
     }
 
     if (vistaId === 'vista-aprender') {
@@ -287,7 +343,7 @@ botonesNav.forEach(boton => {
   });
 });
 
-// 4. Lógica de las Flashcards y del modo Frases
+// 4. Lógica de las Flashcards, progreso en lista actual y modo Frases
 const flashcard = document.getElementById('flashcard');
 const controlesTarjeta = document.getElementById('controles-tarjeta') || document.querySelector('.controles-tarjeta');
 const etiquetaFrente = document.getElementById('etiqueta-frente');
@@ -298,6 +354,10 @@ const usoFrente = document.getElementById('uso-frente');
 const usoTexto = document.getElementById('uso-texto');
 const ejemploEn = document.getElementById('ejemplo-en') || document.getElementById('ejemplo-texto');
 
+const textoProgresoCategoria = document.getElementById('texto-progreso-categoria');
+const contadorProgresoVocabulario = document.getElementById('contador-progreso-vocabulario');
+const rellenoProgresoVocabulario = document.getElementById('relleno-progreso-vocabulario');
+
 const instruccionAprender = document.getElementById('instruccion-aprender');
 const zonaFraseInteractiva = document.getElementById('zona-frase-interactiva');
 const bandejaFrase = document.getElementById('bandeja-frase');
@@ -306,6 +366,24 @@ const feedbackFrase = document.getElementById('feedback-frase');
 const btnAudioFraseNormal = document.getElementById('btn-audio-frase-normal');
 const btnAudioFraseLento = document.getElementById('btn-audio-frase-lento');
 const btnComprobarFrase = document.getElementById('btn-comprobar-frase');
+
+function actualizarBarraProgresoVocabulario(lista) {
+  if (!textoProgresoCategoria || !contadorProgresoVocabulario || !rellenoProgresoVocabulario) return;
+
+  const nombreLista = categoriaActiva === 'Frases' ? 'Frases' : categoriaActiva;
+  textoProgresoCategoria.textContent = `Lista · ${nombreLista}`;
+
+  if (!lista || lista.length === 0) {
+    contadorProgresoVocabulario.textContent = '0 / 0 · 0%';
+    rellenoProgresoVocabulario.style.width = '0%';
+    return;
+  }
+
+  const posicionActual = Math.min(indiceActual + 1, lista.length);
+  const porcentajeLista = Math.round((posicionActual / lista.length) * 100);
+  contadorProgresoVocabulario.textContent = `${posicionActual} / ${lista.length} · ${porcentajeLista}%`;
+  rellenoProgresoVocabulario.style.width = `${porcentajeLista}%`;
+}
 
 let estadoFrase = {
   fichas: [],
@@ -484,6 +562,8 @@ function mostrarTarjeta() {
   if (flashcard) flashcard.classList.remove('volteada');
 
   if (lista.length === 0) {
+    actualizarModoPantallaCompletaFrase(false);
+    actualizarBarraProgresoVocabulario([]);
     if (etiquetaFrente) etiquetaFrente.textContent = 'INGLÉS';
     if (palabraEn) {
       palabraEn.classList.remove('es-frase');
@@ -505,6 +585,8 @@ function mostrarTarjeta() {
   }
 
   if (indiceActual >= lista.length) indiceActual = 0;
+  actualizarBarraProgresoVocabulario(lista);
+
   const item = lista[indiceActual];
   const esFrase = esElementoFrase(item);
 
@@ -552,6 +634,8 @@ function mostrarTarjeta() {
   if (ejemploEn) ejemploEn.textContent = `"${item.ejemplo}"`;
 
   const usarModoFrase = esFrase && categoriaActiva === 'Frases';
+  actualizarModoPantallaCompletaFrase(usarModoFrase);
+
   if (zonaFraseInteractiva && flashcard) {
     if (usarModoFrase) {
       zonaFraseInteractiva.style.display = 'flex';
@@ -774,7 +858,7 @@ function generarQuiz() {
   });
 }
 
-// 7. Sistema de Puntos y Progreso
+// 7. Sistema de Puntos, Racha y Progreso
 function formatearPuntos(valor) {
   return `★ ${valor}`;
 }
@@ -789,6 +873,7 @@ function sumarPuntos(cantidad) {
 function actualizarPantallaProgreso() {
   const puntosTotal = document.getElementById('puntos-total');
   const nivelTexto = document.getElementById('nivel-usuario');
+  renderizarRacha();
   if (puntosTotal) puntosTotal.textContent = puntos;
   if (!nivelTexto) return;
 
@@ -809,6 +894,7 @@ btnReiniciar?.addEventListener('click', () => {
 // Inicializar app
 const puntosHeader = document.getElementById('puntos-header');
 if (puntosHeader) puntosHeader.textContent = formatearPuntos(puntos);
+renderizarRacha();
 renderizarCategorias();
 mostrarTarjeta();
 
