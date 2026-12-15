@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#059669" />
-  <meta name="description" content="Aplicación móvil para practicar vocabulario en inglés con tarjetas, quiz y progreso." />
+  <meta name="description" content="Aplicación móvil para practicar vocabulario y frases en inglés con tarjetas, quiz y progreso." />
   <title>EngliApp - Vocabulario</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
@@ -13,7 +13,7 @@
 </head>
 <body>
   <header class="app-header">
-    <h1>Vocabulario</h1>
+    <h1 id="titulo-pantalla">Vocabulario</h1>
     <div class="header-controles">
       <button type="button" id="btn-tema" class="btn-tema" aria-label="Cambiar tema">🌙</button>
       <div id="puntos-header" class="badge-puntos">★ 0</div>
@@ -25,24 +25,55 @@
     <section id="vista-aprender" class="vista activa">
       <div id="barra-categorias" class="barra-categorias"></div>
 
-      <p class="instruccion">Toca la tarjeta para ver la traducción</p>
+      <p id="instruccion-aprender" class="instruccion">Toca la tarjeta para ver la traducción</p>
 
       <div id="flashcard" class="flashcard" role="button" tabindex="0" aria-label="Tarjeta de vocabulario">
         <div class="flashcard-inner">
           <div class="flashcard-front">
-            <span class="etiqueta">INGLÉS</span>
+            <span id="etiqueta-frente" class="etiqueta">INGLÉS</span>
             <h2 id="palabra-ingles">Apple</h2>
+            <p id="fonetica-texto" class="fonetica" style="display: none;"></p>
+            <p id="uso-frente" class="uso-badge" style="display: none;"></p>
             <button type="button" id="btn-audio" class="btn-audio">🔊 Escuchar</button>
           </div>
           <div class="flashcard-back">
             <span class="etiqueta">ESPAÑOL</span>
             <h2 id="palabra-espanol">Manzana</h2>
+            <p id="uso-texto" class="uso-badge" style="display: none;"></p>
             <p id="ejemplo-texto" class="ejemplo">"I eat a red apple every morning."</p>
           </div>
         </div>
       </div>
 
-      <div class="controles-tarjeta">
+      <!-- Zona interactiva para frases -->
+      <div id="zona-frase-interactiva" class="zona-frase" style="display: none;">
+        <h2 class="titulo-escucha">Escucha y selecciona las palabras</h2>
+
+        <div class="controles-audio-frase">
+          <button type="button" id="btn-audio-frase-normal" class="btn-audio-cuadro principal" aria-label="Escuchar frase a velocidad normal">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77ZM16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02ZM3 9v6h4l5 5V4L7 9H3Z"/>
+            </svg>
+          </button>
+
+          <button type="button" id="btn-audio-frase-lento" class="btn-audio-cuadro lento" aria-label="Escuchar frase despacio">
+            <span class="icono-tortuga" aria-hidden="true">🐢</span>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M15.5 8.45c1.24.68 2 1.86 2 3.15s-.76 2.47-2 3.15v1.7c2.24-.82 3.75-2.66 3.75-4.85s-1.51-4.03-3.75-4.85v1.7ZM5 9.5v4h3l4 4v-12l-4 4H5Z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div id="bandeja-frase" class="bandeja-frase" aria-live="polite"></div>
+
+        <div id="banco-palabras-frase" class="banco-palabras-frase"></div>
+
+        <p id="feedback-frase" class="feedback-frase"></p>
+
+        <button type="button" id="btn-comprobar-frase" class="btn-comprobar-duolingo">COMPROBAR</button>
+      </div>
+
+      <div id="controles-tarjeta" class="controles-tarjeta">
         <button type="button" id="btn-anterior" class="btn-secundario">← Anterior</button>
         <button type="button" id="btn-siguiente" class="btn-primario">Siguiente →</button>
       </div>
@@ -52,7 +83,7 @@
     <section id="vista-quiz" class="vista">
       <div class="card">
         <span class="etiqueta">QUIZ DE VOCABULARIO</span>
-        <p id="pregunta-quiz" class="pregunta-texto">¿Cómo se dice en español "Apple"?</p>
+        <p id="pregunta-quiz" class="pregunta-texto">¿Cómo se dice en inglés "Manzana"?</p>
         <div id="opciones-quiz" class="opciones-grid"></div>
         <p id="feedback-quiz" class="feedback"></p>
         <button type="button" id="btn-siguiente-quiz" class="btn-primario" style="display:none; width:100%; margin-top:14px;">
@@ -60,25 +91,36 @@
         </button>
       </div>
     </section>
-
     <!-- Vista Crear -->
     <section id="vista-crear" class="vista">
       <div class="card form-card">
-        <h2>Agregar nueva palabra</h2>
+        <h2>Agregar palabra o frase</h2>
         <form id="form-palabra" class="formulario">
-          <label for="input-ingles">Palabra en inglés</label>
-          <input type="text" id="input-ingles" placeholder="Ej. Strawberry" required />
+          <label for="select-tipo">Tipo de tarjeta</label>
+          <select id="select-tipo">
+            <option value="palabra">Palabra</option>
+            <option value="frase">Frase</option>
+          </select>
+
+          <label for="input-ingles">Texto en inglés</label>
+          <input type="text" id="input-ingles" placeholder="Ej. Strawberry o My sister is funny" required />
 
           <label for="input-espanol">Traducción en español</label>
-          <input type="text" id="input-espanol" placeholder="Ej. Fresa" required />
+          <input type="text" id="input-espanol" placeholder="Ej. Fresa o Mi hermana es divertida" required />
+
+          <label for="input-uso">Contexto / Uso (opcional)</label>
+          <input type="text" id="input-uso" placeholder="Ej. Describir a alguien en conversación" />
+
+          <label for="input-fonetica">Pronunciación / Fonética (opcional)</label>
+          <input type="text" id="input-fonetica" placeholder="Ej. /maɪ ˈsɪstər ɪz ˈfʌni/" />
 
           <label for="input-ejemplo">Ejemplo en inglés (opcional)</label>
-          <input type="text" id="input-ejemplo" placeholder="Ej. I love fresh strawberries." />
+          <input type="text" id="input-ejemplo" placeholder="Ej. My sister is funny and kind." />
 
           <label for="select-categoria">Categoría</label>
           <select id="select-categoria"></select>
 
-          <button type="submit" class="btn-primario" style="width:100%; margin-top:6px;">Guardar palabra</button>
+          <button type="submit" class="btn-primario" style="width:100%; margin-top:6px;">Guardar tarjeta</button>
         </form>
         <p id="feedback-palabra" class="feedback-pequeno"></p>
       </div>
@@ -94,7 +136,7 @@
       </div>
 
       <div class="card form-card">
-        <h2>Palabras creadas</h2>
+        <h2>Tarjetas creadas</h2>
         <div id="lista-palabras" class="lista-gestion"></div>
       </div>
 

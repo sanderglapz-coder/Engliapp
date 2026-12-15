@@ -150,15 +150,16 @@ body {
   display: flex;
 }
 
-/* Menú de categorías superior grande */
+/* Menú de categorías en una sola fila compacta y limpia */
 .barra-categorias {
   display: flex;
-  gap: 12px;
+  gap: 8px;
   width: 100%;
   max-width: 100%;
   overflow-x: auto;
-  padding-bottom: 10px;
-  margin-bottom: 10px;
+  scroll-padding-inline: 12px;
+  padding: 2px 4px 10px;
+  margin-bottom: 8px;
   scrollbar-width: none;
 }
 
@@ -166,20 +167,26 @@ body {
   display: none;
 }
 
+.barra-categorias::after {
+  content: "";
+  flex: 0 0 8px;
+}
+
 .categoria-btn {
   background-color: var(--bg-card);
   color: var(--text-sub);
-  border: 2.5px solid var(--border-color);
-  padding: 18px 26px;
-  min-height: 76px;
+  border: 2px solid var(--border-color);
+  padding: 9px 14px;
+  min-height: 44px;
   border-radius: 999px;
-  font-size: 1.1rem;
+  font-size: 0.9rem;
   font-weight: 800;
   white-space: nowrap;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
   flex-shrink: 0;
 }
 
@@ -203,7 +210,7 @@ body {
   flex: 1;
   width: 100%;
   max-width: 100%;
-  min-height: 220px;
+  min-height: 250px;
   margin-bottom: 16px;
   cursor: pointer;
 }
@@ -234,7 +241,8 @@ body {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 24px 18px;
+  padding: 20px 18px;
+  overflow-y: auto;
 }
 
 .flashcard-back {
@@ -249,24 +257,222 @@ body {
   letter-spacing: 1.4px;
   color: var(--text-muted);
   font-weight: 800;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .flashcard h2 {
   font-size: 2.1rem;
   font-weight: 800;
   color: var(--text-main);
-  margin-bottom: 18px;
+  margin-bottom: 14px;
   max-width: 100%;
   word-break: break-word;
+}
+
+.flashcard h2.es-frase {
+  font-size: 1.45rem;
+  line-height: 1.28;
+  margin-bottom: 10px;
+}
+
+.fonetica {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.uso-badge {
+  background: var(--bg-soft);
+  color: var(--text-sub);
+  border: 1.5px solid var(--border-light);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+  max-width: 96%;
+  line-height: 1.3;
+}
+
+.flashcard-back .uso-badge {
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--emerald-dark);
+  border-color: transparent;
+}
+
+body.modo-oscuro .flashcard-back .uso-badge {
+  background: rgba(16, 185, 129, 0.16);
+  color: var(--emerald-light);
 }
 
 .ejemplo {
   font-style: italic;
   color: var(--text-sub);
-  font-size: 1.05rem;
+  font-size: 1rem;
   line-height: 1.45;
   max-width: 95%;
+}
+/* Modo frase con estética propia integrada a EngliApp */
+.zona-frase {
+  background: var(--bg-card);
+  border: 2px solid var(--border-light);
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
+  padding: 20px 16px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.titulo-escucha {
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--text-main);
+  text-align: center;
+}
+
+.controles-audio-frase {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin: 2px 0;
+}
+
+.btn-audio-cuadro {
+  border: 2px solid var(--emerald-border);
+  border-radius: 18px;
+  background: var(--emerald-soft);
+  color: var(--emerald-dark);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.12s ease, background-color 0.2s ease;
+}
+
+body.modo-oscuro .btn-audio-cuadro {
+  color: var(--emerald-light);
+}
+
+.btn-audio-cuadro:active {
+  transform: scale(0.97);
+}
+
+.btn-audio-cuadro.principal {
+  width: 108px;
+  height: 86px;
+}
+
+.btn-audio-cuadro.principal svg {
+  width: 38px;
+  height: 38px;
+}
+
+.btn-audio-cuadro.lento {
+  width: 84px;
+  height: 74px;
+  gap: 4px;
+  padding: 0 8px;
+  background: var(--bg-soft);
+  border-color: var(--border-color);
+  color: var(--text-sub);
+}
+
+.btn-audio-cuadro.lento .icono-tortuga {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.btn-audio-cuadro.lento svg {
+  width: 22px;
+  height: 22px;
+}
+
+.bandeja-frase {
+  min-height: 112px;
+  padding: 14px 12px;
+  background: var(--bg-soft);
+  border: 2px dashed var(--border-color);
+  border-radius: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  justify-content: center;
+  gap: 10px;
+}
+
+.banco-palabras-frase {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  min-height: 92px;
+  padding: 4px 0;
+}
+
+.ficha-palabra {
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 2px solid var(--border-color);
+  border-radius: 14px;
+  padding: 11px 16px;
+  min-height: 50px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.05);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.ficha-palabra:active {
+  transform: scale(0.97);
+  border-color: var(--emerald);
+}
+
+.ficha-hueco {
+  background: var(--bg-soft);
+  color: transparent;
+  border: 2px dashed var(--border-light);
+  border-radius: 14px;
+  padding: 11px 16px;
+  min-height: 50px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  pointer-events: none;
+  user-select: none;
+}
+
+.feedback-frase {
+  text-align: center;
+  font-size: 0.98rem;
+  font-weight: 800;
+  min-height: 24px;
+}
+
+.btn-comprobar-duolingo {
+  width: 100%;
+  min-height: 64px;
+  border: none;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(5, 150, 105, 0.28);
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+}
+
+.btn-comprobar-duolingo:active {
+  transform: scale(0.99);
 }
 
 /* Botones grandes y adaptables */
@@ -274,11 +480,11 @@ body {
   background: var(--emerald-soft);
   color: var(--emerald-dark);
   border: none;
-  padding: 20px 32px;
-  min-height: 82px;
+  padding: 18px 30px;
+  min-height: 74px;
   max-width: 100%;
   border-radius: 999px;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 800;
   cursor: pointer;
   display: inline-flex;
@@ -350,7 +556,7 @@ body.modo-oscuro .btn-peligro {
 }
 
 .pregunta-texto {
-  font-size: 1.65rem;
+  font-size: 1.5rem;
   font-weight: 800;
   margin: 10px 0 20px;
   color: var(--emerald);
@@ -364,14 +570,14 @@ body.modo-oscuro .btn-peligro {
 }
 
 .opcion-btn {
-  padding: 24px 20px;
-  min-height: 92px;
+  padding: 22px 20px;
+  min-height: 84px;
   width: 100%;
   border: 2.5px solid var(--border-light);
   background: var(--bg-card);
   color: var(--text-main);
   border-radius: 18px;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   font-weight: 700;
   text-align: left;
   cursor: pointer;
@@ -489,7 +695,7 @@ body.modo-oscuro .btn-peligro {
 }
 
 .item-gestion-info strong {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: var(--text-main);
   word-break: break-word;
 }
@@ -550,7 +756,7 @@ body.modo-oscuro .btn-peligro {
   color: var(--text-sub);
 }
 
-/* Barra inferior con íconos SVG limpios como la referencia */
+/* Barra inferior con íconos SVG limpios */
 .bottom-nav {
   display: flex;
   width: 100%;
